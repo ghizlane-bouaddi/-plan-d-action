@@ -138,6 +138,155 @@ listName.forEach(e => {
 let moyenne =listName.reduce((acc, val) => acc +val.age,0)
 console.log(moyenne);
 
+//ex 8
+
+let users=[
+    {
+        user :"ghizlane",
+        lage :23,
+        email :"ghizlaneBouaddi@gmail.com"
+    },
+
+    {
+        user :"ikra,",
+        lage :20,
+        email :"ikramBouaddi@gmail.com"
+    }
+]
+
+const {user, lage, email} = users[0]; 
+console.log(user, lage, email);
+
+console.log(users);
+
+console.log(`name :${user},age :${lage}, email :${email}`);
+
+//ex 9
+
+let clients1 =["ghizlane","ikram","hajar","chaima"];
+let clients2 =["ftiha","imane"];
+
+let clients =[...new Set([...clients1, ...clients2])]
+console.log(clients);
 
 
+//-------------exercice_4------------
 
+//ex10
+
+const text =document.getElementById("text");
+const btn =document.getElementById("sub");
+const pargrafe =document.getElementById("pargrafe");
+
+function saveText(){
+    let text2 = text.value;
+    pargrafe.textContent = text2;
+
+    localStorage.setItem("setSave", text2);
+
+    text.value ="";
+}
+
+function localText(){
+    let save =localStorage.getItem("setSave");
+    if(save){
+        pargrafe.textContent=save;
+    }
+}
+
+btn.addEventListener('click',saveText)
+
+//----------------------------------------------------------------------
+let persones =JSON.parse(localStorage.getItem("setpersn")) ||[];
+const name =document.getElementById('name')
+const laage =document.getElementById('age');
+const butn = document.getElementById('butn');
+//ajute
+function ajuoute(){
+    let person ={
+        nam :name.value,
+        age :Number(laage.value),
+    }
+
+    persones.push(person);
+    saveLocalstorge("setpersn",persones);
+    affiche();
+    name.value="";
+    laage.value="";
+
+}
+
+//localstorige
+
+function saveLocalstorge(key,data){
+    localStorage.setItem(key, JSON.stringify(data));
+}
+
+//affiche
+
+function  affiche(){
+    let page =document.getElementById('affich');
+    page.innerHTML ="";
+    persones.forEach(e=>{
+        const page2 =document.createElement("div");
+        page2.innerHTML +=`
+        <p>${e.nam}</p>
+        <p>${e.age}</p>
+        `
+        page.appendChild(page2);
+    })
+}
+
+window.addEventListener('load', affiche);
+butn.addEventListener('click',ajuoute);
+
+//modefication
+
+function modefiction(){
+    let save =persones.map(e =>{
+        if(e.age == 41){
+            return {...e, nam: "ghizlane bouaddi"}
+        }else{
+            return e
+        }
+    })
+
+    persones =save;
+    saveLocalstorge("setpersn", persones);
+    affiche();
+}
+
+modefiction();
+
+//supprime
+
+function supprime(){
+    //persones = persones.filter(e => e.age !== 84)
+    persones.splice(7,1)
+    saveLocalstorge("setpersn", persones);
+    affiche();
+}
+
+supprime()
+
+//filter 
+
+function filterName(){
+    persones.persones.filter(e => e.nam === "ghizlane")
+        
+      affiche();
+        saveLocalstorge("setpersn",persones);
+
+}
+
+//sort
+
+function sortName(){ 
+    let NameSort =persones.sort((a, b) => a.nam.localeCompare(b.nam))
+    
+    saveLocalstorge("setpersn", persones);
+    affiche();
+}
+
+
+ 
